@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: online-course-platform
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn config.wsgi"
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings
+      - key: SECRET_KEY
+        fromDatabase: true
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+    autoDeploy: true
+    healthCheckPath: "/"
